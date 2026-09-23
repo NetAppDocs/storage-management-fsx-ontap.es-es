@@ -4,7 +4,7 @@ permalink: use/task-remove-filesystem.html
 keywords: amazon fsx for netapp ontap, fsx for ontap, fsx, remove fsx for ontap file system, remove file system, file system, disassociate file system, NetApp Console 
 summary: Eliminar un sistema de archivos FSx para ONTAP de un proyecto en la NetApp Console. 
 ---
-= Eliminar un sistema de archivos FSx para ONTAP de un proyecto
+= Eliminar un sistema de archivos de Amazon FSx for NetApp ONTAP de un proyecto
 :hardbreaks:
 :allow-uri-read: 
 :nofooter: 

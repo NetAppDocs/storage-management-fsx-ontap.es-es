@@ -4,7 +4,7 @@ permalink: use/task-delete-fsx-system.html
 keywords: file system, delete file system, file system deletion 
 summary: Para eliminar un sistema de archivos de la NetApp Console, primero debe eliminar todos los volúmenes, las máquinas virtuales de almacenamiento o las relaciones de replicación asociadas con el sistema de archivos. 
 ---
-= Eliminar un sistema de archivos FSx para ONTAP
+= Eliminar un sistema de archivos de Amazon FSx for NetApp ONTAP
 :allow-uri-read: 
 :icons: font
 :imagesdir: ../media/
