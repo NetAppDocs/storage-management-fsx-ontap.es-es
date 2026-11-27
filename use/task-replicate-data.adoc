@@ -97,7 +97,7 @@ Durante la migración, los clientes acceden a los datos del sistema de ficheros 
 *** Recuperación ante desastres en caliente: garantiza una alta disponibilidad y una rápida recuperación ante desastres para cargas de trabajo críticas
 *** Recuperación ante desastres en frío o archivo:
 +
-**** Recuperación ante desastres en frío: utiliza objetivos de tiempo de recuperación (RTO) y objetos de punto de recuperación (RPO) más largos para reducir costos
+**** Recuperación ante desastres en frío: utiliza objetivos de tiempo de recuperación (RTO) y objetivos de punto de recuperación (RPO) más largos para reducir los costes
 **** Archivo: replica datos para almacenamiento a largo plazo y cumplimiento normativo
 
 
@@ -126,11 +126,11 @@ Cuando los nombres de las máquinas virtuales de almacenamiento de origen y dest
 _Equilibrado (Automático)_ es la política de almacenamiento por niveles predeterminada al crear un volumen mediante la consola de Workload Factory. Para obtener más información sobre las políticas de almacenamiento por niveles de volúmenes, consulta link:https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/volume-storage-capacity.html#data-tiering-policy["Capacidad de almacenamiento de volumen"^] en la documentación de AWS FSx for NetApp ONTAP. Ten en cuenta que Workload Factory usa nombres basados en casos de uso en la consola de Workload Factory para las políticas de almacenamiento por niveles e incluye los nombres de las políticas de almacenamiento por niveles de FSx for ONTAP entre paréntesis.
 
 +
-Si seleccionó el caso de uso de migración, Workload Factory selecciona automáticamente copiar la política de niveles del volumen de origen al volumen de destino.  Puede anular la selección para copiar la política de niveles y seleccionar una política de niveles que se aplique al volumen seleccionado para la replicación.
+Si seleccionaste el caso de uso de migración, Workload Factory selecciona automáticamente la opción de copiar la política de organización en niveles del volumen de origen al volumen de destino. Puedes desmarcar la opción de copiar la política de organización en niveles y seleccionar una política de organización en niveles que se aplique al volumen seleccionado para la replicación.
 
 .. *Tasa máxima de transferencia*: seleccione *Limitado* e ingrese el límite máximo de transferencia en MB/s.  Alternativamente, seleccione *Ilimitado*.
 +
-Sin un límite, el rendimiento de la red y de las aplicaciones puede disminuir.  Como alternativa, recomendamos una velocidad de transferencia ilimitada para los sistemas de archivos FSx para ONTAP para cargas de trabajo críticas, por ejemplo, aquellas que se utilizan principalmente para recuperación ante desastres.
+Sin un límite, el rendimiento de la red y de las aplicaciones podría reducirse. No obstante, recomendamos una tasa de transferencia ilimitada para los sistemas de archivos FSx for ONTAP en el caso de cargas de trabajo críticas, como, por ejemplo, aquellas que se utilizan principalmente para la recuperación ante desastres.
 
 
 
@@ -163,7 +163,7 @@ NOTE: Las etiquetas de origen y destino coincidentes son necesarias para la cons
 *** *Políticas de instantáneas*: en la tabla, seleccione la frecuencia de la política de instantáneas y la cantidad de copias que desea conservar.  Puede seleccionar más de una política de instantáneas.
 
 
-.. *Punto de acceso S3*: opcionalmente, adjunta un punto de acceso S3 para acceder a los datos del sistema de archivos FSx for ONTAP que residen en volúmenes NFS o SMB/CIFS a través de las API de AWS S3. Solo se admite el tipo de acceso a archivos. Proporciona los siguientes detalles:
+.. *Punto de acceso S3*: opcionalmente, adjunta un punto de acceso S3 para acceder a los datos del sistema de archivos FSx for ONTAP que residen en volúmenes NFS o SMB/CIFS a través de las API de AWS S3. Solo se admite el tipo de acceso a archivos. Facilita los siguientes datos:
 +
 *** *Nombre del punto de acceso S3*: Ingresa el nombre del punto de acceso S3.
 *** *Usuario*: selecciona un usuario existente con acceso al volumen o crea un nuevo usuario.
@@ -258,7 +258,11 @@ Revisa estos requisitos antes de empezar.
 . En *FSx for ONTAP*, selecciona el sistema de archivos que contiene el o los volúmenes que quieres replicar.
 . Selecciona la pestaña *Relaciones de réplica*.
 . En la tabla de relaciones de replicación, selecciona la relación de replicación para hacer la transición y luego selecciona *Transición de replicación*.
-. Revisa la información en el cuadro de diálogo de transición de replicación y luego escribe _cut over_ para confirmar.
+. Sigue los pasos para probar la transición y a continuación lleva a cabo la transición definitiva.
++
+Si cierras el cuadro de diálogo durante el proceso, puedes consultar el *estado de la migración de SVM* en la pestaña *Relaciones de replicación* y continuar con la operación de transición cuando estés listo.
+
+. Revisa la información del cuadro de diálogo Cut over replication y luego escribe _cut over_ para completar el proceso.
 
 
 . Selecciona *transición*.
